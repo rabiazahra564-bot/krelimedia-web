@@ -111,7 +111,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head />
+      <head>
+        {/* Strip browser extension attributes (e.g. bis_skin_checked) before React hydrates */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var n="bis_skin_checked";try{var o=new MutationObserver(function(){document.querySelectorAll("["+n+"]").forEach(function(e){e.removeAttribute(n)})});o.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:[n]});document.querySelectorAll("["+n+"]").forEach(function(e){e.removeAttribute(n)})}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
         className={`${bebas.variable} ${outfit.variable} ${pressStart.variable} ${vt323.variable} ${outfit.className} antialiased bg-brand-green`}
         suppressHydrationWarning

@@ -9,11 +9,26 @@ import { useEffect } from "react";
  */
 export default function HydrationFix() {
   useEffect(() => {
-    try {
-      document.querySelectorAll("[bis_skin_checked]").forEach((el) => {
-        el.removeAttribute("bis_skin_checked");
-      });
-    } catch {}
+    const removeBisAttr = () => {
+      try {
+        document.querySelectorAll("[bis_skin_checked]").forEach((el) => {
+          el.removeAttribute("bis_skin_checked");
+        });
+      } catch {}
+    };
+
+    // Run immediately
+    removeBisAttr();
+
+    // Watch for any new ones added by extensions after initial load
+    const observer = new MutationObserver(removeBisAttr);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["bis_skin_checked"],
+    });
+
+    return () => observer.disconnect();
   }, []);
   return null;
 }
